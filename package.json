@@ -54,7 +54,7 @@
 		"@ai-sdk/openai": "4.0.111",
 		"@nocoo/basalt": "^3.6.3",
 		"@nocoo/next-ai": "0.4.0",
-		"@zip.js/zip.js": "2.25.0",
+		"@zip.js/zip.js": "2.25.1",
 		"ai": "7.0.152",
 		"jose": "6.2.18",
 		"leaflet": "1.9.4",
