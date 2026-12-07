@@ -50,12 +50,12 @@
 		"diary:eval": "bun scripts/eval-diary.ts"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "4.0.99",
-		"@ai-sdk/openai": "4.0.111",
+		"@ai-sdk/anthropic": "4.0.115",
+		"@ai-sdk/openai": "4.0.130",
 		"@nocoo/basalt": "^3.6.3",
 		"@nocoo/next-ai": "0.4.0",
 		"@zip.js/zip.js": "2.25.1",
-		"ai": "7.0.152",
+		"ai": "7.1.1",
 		"jose": "6.2.19",
 		"leaflet": "1.9.4",
 		"papaparse": "5.7.1",
@@ -98,7 +98,7 @@
 		"source-map-js": "1.2.2",
 		"miniflare": "5.20261118.0-beta",
 		"wrangler": "4.168.0",
-		"@ai-sdk/provider": "4.0.37",
+		"@ai-sdk/provider": "4.0.40",
 		"ws": "^8.23.0"
 	},
 	"trustedDependencies": [
