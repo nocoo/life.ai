@@ -1,6 +1,6 @@
 ---
 name: life-data-import
-description: Import Footprint GPX, complete Apple Health ZIP/directory exports, or Pixiu accounting CSV files/directories into Life.ai from the local machine, or validate without writes. Shares the dashboard codec and idempotent API.
+description: "Import or dry-run validate Footprint GPX, Apple Health exports, and Pixiu CSVs into Life.ai via bun run data:import."
 metadata:
   short-description: Import and verify Life GPS, health and accounting data
 ---
