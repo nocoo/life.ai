@@ -63,7 +63,7 @@ bun run lint
 bun run build
 ```
 
-Open https://life.dev.hexly.ai through Caddy at `127.0.0.1:7011`. The default uses local SQLite without Google OAuth. `bun run dev:prod` uses the same address with production D1, requires Wrangler authentication, and writes production data through imports and Connect. Preserve the existing `AI_SETTINGS_KEY` and local configuration; keep credentials, databases and private exports out of Git.
+Open https://life.dev.hexly.ai through Caddy at `127.0.0.1:7011`. The default uses local SQLite without Google OAuth. `bun run dev:prod` uses the same address with production D1, requires Cloudflare CLI (`cf auth login`) authentication, and writes production data through imports and Connect. Preserve the existing `AI_SETTINGS_KEY` and local configuration; keep credentials, databases and private exports out of Git.
 
 ## Tests
 

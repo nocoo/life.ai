@@ -6,7 +6,8 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Architecture](docs/08-ch
 ## Commands & Pitfalls
 
 - Runtime: Bun + Node 26.x LTS (`.node-version`), strict TS, Biome (no Next.js/Google OAuth/local SQLite prod); secrets live in ignored `.env*`/`.dev.vars*`.
-- Local dev: `bun run db:migrate` (local D1 in `.wrangler/state`) then `bun run dev` (`https://life.dev.hexly.ai` -> `127.0.0.1:7011`; `37011` unused).
+- Local dev: `bun run db:migrate` (local D1 UUID `00000000-0000-4000-8000-000000000001` in `.cloudflare/state`, `--dir worker/migrations`) then `bun run dev` (`cf dev --mode local`, `https://life.dev.hexly.ai` -> `127.0.0.1:7011`; `37011` unused).
+- `cf` CLI commands: `cf workers types` (`cf-typegen` -> `.cloudflare/types/index.d.ts`), `cf build` (Build Output v1 -> `.cloudflare/output`), `cf deploy --prebuilt --dry-run` (`deploy:check`).
 - Test scripts: `bun run test:l1` (hook probe), `bun run test:l2` (L3 Worker HTTP), `bun run test:l3` (L4 Playwright; Chromium), `bun run gate:security`.
 - Tests need no real credentials (ephemeral keys + loopback fixtures); reject remote bindings/Workers AI and require `_test_marker(env=test)` before cleanup.
 - Operational scripts (`data:import`, `diary:eval`, `dev:prod`, `deploy`) need target verification and authorization; never run during doc edits.
@@ -23,7 +24,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Architecture](docs/08-ch
 - Preserve 24h timeline, lazy record tabs, sleep/GPS/day semantics, named-circle/settings rules, and stable sidebar identity (see Domain Contracts).
 - Keep last successful diaries on failure, stale input, or unavailable sources; validate structured output against sources first; caches never mutate imports.
 - AI keys are encrypted; `AI_SETTINGS_KEY` cannot rotate without re-encryption—preserve `AI_SETTINGS_KEY` and existing `.dev.vars.devprod`.
-- CD ([pipeline.yml](.github/workflows/pipeline.yml)) migrates D1 `life` and deploys `b1-dist` on `main`; manual authorized deploys run `bun run deploy`.
+- CD ([pipeline.yml](.github/workflows/pipeline.yml)) migrates D1 `50a1d276-d24b-4c07-82af-e14683116489` (`--dir worker/migrations`) and deploys `cf-output` (`.cloudflare/output`) via `cf@1.0.0` on `main`; manual authorized deploys run `bun run deploy`.
 
 ## Quality Exceptions
 
@@ -31,7 +32,7 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 - `L2 Runtime`: `N/A` (covered by `L3`/`L4`); full L3 endpoint/method proof and pre-push ref scoping (`<3min`) are `planned`; doc evidence is `manual`.
 - `L1 Unit`: >=90/90/90/85 stmts/lines/fns/branches on `src/{models,services,viewmodels}/` + `worker/` (Views excluded), `allowOnly: false`, 4 strict tsconfigs.
-- `P1 Package` runs `wrangler deploy --dry-run` on `B1`; hooks (`.husky/` via `bun run prepare`) stay check-only and never bypassed.
+- `P1 Package` runs `cf deploy --prebuilt --dry-run` on `B1` (`.cloudflare/output`); hooks (`.husky/` via `bun run prepare`) stay check-only and never bypassed.
 
 ## Skills
 
@@ -41,7 +42,7 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 | Lane     | Endpoint / State                                    | Boundary                                                         |
 | -------- | --------------------------------------------------- | ---------------------------------------------------------------- |
-| Dev      | `life.dev.hexly.ai` -> `:7011`, `.wrangler/state`   | Integrated Vite Worker (`37011` unused); align Caddy             |
+| Dev      | `life.dev.hexly.ai` -> `:7011`, `.cloudflare/state` | Integrated Vite Worker (`37011` unused); align Caddy             |
 | Prod-dev | `dev:prod`, `:7011`, remote D1 `life`               | Prod D1; preserve server, `AI_SETTINGS_KEY`, `.dev.vars.devprod` |
-| L3 / L4  | `:17011`/`:27011`, `.wrangler/tests/*`              | Fresh SQLite/cache/XDG + `_test_marker`; isolated                |
-| Prod     | `life.hexly.ai` / `life.worker.hexly.ai`, D1 `life` | Access `nocoo` (`wrangler.jsonc`); read-only                     |
+| L3 / L4  | `:17011`/`:27011`, `.cloudflare/tests/*`            | Fresh SQLite/cache/XDG + `_test_marker`; isolated                |
+| Prod     | `life.hexly.ai` / `life.worker.hexly.ai`, D1 `life` | Access `nocoo` (`cloudflare.config.ts`); read-only               |

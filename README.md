@@ -63,7 +63,7 @@ bun run lint
 bun run build
 ```
 
-打开 https://life.dev.hexly.ai，Caddy 上游为 `127.0.0.1:7011`，默认使用本地 SQLite，无需 Google OAuth。`bun run dev:prod` 使用同一地址但连接生产 D1，需要 Wrangler 登录，导入与 Connect 操作会写生产。保留现有 `AI_SETTINGS_KEY` 与本地配置，不提交凭据、数据库或私有导出。
+打开 https://life.dev.hexly.ai，Caddy 上游为 `127.0.0.1:7011`，默认使用本地 SQLite，无需 Google OAuth。`bun run dev:prod` 使用同一地址但连接生产 D1，需要 Cloudflare CLI (`cf auth login`) 登录，导入与 Connect 操作会写生产。保留现有 `AI_SETTINGS_KEY` 与本地配置，不提交凭据、数据库或私有导出。
 
 ## 测试
 

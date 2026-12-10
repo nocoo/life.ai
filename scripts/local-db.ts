@@ -1,60 +1,76 @@
-import { rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
 import { verifyLocalBindings } from "./verify-test-bindings";
 
-export async function executeLocalSql(state: string, sql: string): Promise<unknown> {
+const LOCAL_DB_ID = "00000000-0000-4000-8000-000000000001";
+
+interface CfD1RawStatement {
+	success?: boolean;
+	results?: {
+		columns?: string[];
+		rows?: unknown[][];
+	};
+	meta?: Record<string, unknown>;
+}
+
+export async function executeLocalSql(
+	state: string,
+	sql: string,
+): Promise<
+	{ results: Record<string, unknown>[]; success?: boolean; meta?: Record<string, unknown> }[]
+> {
 	verifyLocalBindings(state);
-	const filename = resolve(state, `query-${crypto.randomUUID()}.sql`);
-	writeFileSync(filename, sql);
-	try {
-		const child = Bun.spawn(
-			[
-				"node",
-				"node_modules/wrangler/bin/wrangler.js",
-				"d1",
-				"execute",
-				"life-local",
-				"--local",
-				"--config",
-				"wrangler.jsonc",
-				"--env",
-				"local",
-				"--persist-to",
-				state,
-				"--file",
-				filename,
-				"--json",
-			],
-			{ env: testEnvironment(state), stdout: "pipe", stderr: "pipe" },
-		);
-		const [stdout, stderr, code] = await Promise.all([
-			new Response(child.stdout).text(),
-			new Response(child.stderr).text(),
-			child.exited,
-		]);
-		if (code) throw new Error(`Local SQLite command failed: ${stderr || stdout}`);
-		return JSON.parse(stdout);
-	} finally {
-		rmSync(filename);
-	}
+	const child = Bun.spawn(
+		[
+			"node",
+			"node_modules/cf/bin/cf",
+			"d1",
+			"raw",
+			LOCAL_DB_ID,
+			"--local",
+			"--mode",
+			"test",
+			"--persist-to",
+			state,
+			"--body",
+			JSON.stringify({ sql }),
+			"-q",
+		],
+		{ env: testEnvironment(state), stdout: "pipe", stderr: "pipe" },
+	);
+	const [stdout, stderr, code] = await Promise.all([
+		new Response(child.stdout).text(),
+		new Response(child.stderr).text(),
+		child.exited,
+	]);
+	if (code) throw new Error(`Local SQLite command failed: ${stderr || stdout}`);
+	const parsed = JSON.parse(stdout) as CfD1RawStatement[];
+	return parsed.map((statement) => {
+		const columns = statement.results?.columns ?? [];
+		const rows = statement.results?.rows ?? [];
+		return {
+			success: statement.success,
+			meta: statement.meta,
+			results: rows.map((row) =>
+				Object.fromEntries(columns.map((column, index) => [column, row[index]])),
+			),
+		};
+	});
 }
 
 export function testEnvironment(state?: string): Record<string, string | undefined> {
 	const env: Record<string, string | undefined> = {
 		...process.env,
-		CLOUDFLARE_ENV: "local",
 		RESOURCE_ENV: "test",
 	};
 	for (const key of Object.keys(env)) {
-		if (/^(CLOUDFLARE_|CF_)/.test(key) && key !== "CLOUDFLARE_ENV") delete env[key];
+		if (/^(CLOUDFLARE_|CF_)/.test(key)) delete env[key];
 	}
 	delete env.AI_SETTINGS_KEY;
 	delete env.OPENAI_API_KEY;
 	delete env.ANTHROPIC_API_KEY;
 	delete env.NO_COLOR;
 	delete env.FORCE_COLOR;
-	env.WRANGLER_SEND_METRICS = "false";
 	if (state) {
 		// Linux Playwright also uses XDG_CACHE_HOME; retain its installed browser binaries.
 		if (process.platform === "linux" && !env.PLAYWRIGHT_BROWSERS_PATH) {
@@ -63,10 +79,9 @@ export function testEnvironment(state?: string): Record<string, string | undefin
 				"ms-playwright",
 			);
 		}
-		// Wrangler's XDG paths keep this run away from the user's OAuth configuration.
+		// Keep cf CLI XDG paths away from the user's OAuth configuration.
 		env.XDG_CONFIG_HOME = resolve(state, "config");
 		env.XDG_CACHE_HOME = resolve(state, "cache");
-		env.WRANGLER_LOG_PATH = resolve(state, "wrangler.log");
 	}
 	return env;
 }

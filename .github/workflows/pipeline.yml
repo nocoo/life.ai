@@ -28,13 +28,15 @@ jobs:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy == true)
     uses: nocoo/base-ci/.github/workflows/deploy-worker.yml@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
     with:
-      auto-rollback: true
+      deploy-cli: cf
+      cf-version: "1.0.0"
       runtime-version: "1.4.0"
       install-policy: trusted
-      artifact-name: b1-dist
-      artifact-path: "."
+      artifact-name: cf-output
+      artifact-path: .cloudflare/output
       d1-migrations: true
-      d1-databases: life
+      d1-databases: "50a1d276-d24b-4c07-82af-e14683116489"
+      d1-command: "d1 migrations apply 50a1d276-d24b-4c07-82af-e14683116489 --dir worker/migrations"
       environment: production
       concurrency-group: deploy-life-production
       timeout-minutes: 20

@@ -10,7 +10,7 @@
 			"**",
 			"!!assets",
 			"!!public",
-			"!!worker-configuration.d.ts",
+			"!!.cloudflare",
 			"!!bun.lock",
 			"!!skills/life-data-import/SKILL.md"
 		]

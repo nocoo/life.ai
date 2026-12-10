@@ -2,6 +2,7 @@ data/
 coverage/
 .DS_Store
 node_modules/
+.cloudflare/
 .wrangler/
 .env*
 .dev.vars*
@@ -9,6 +10,8 @@ dist/
 .next/
 test-results/
 playwright-report/
-worker-configuration.d.ts
 *.tsbuildinfo
 db/
+
+!.dev.vars.example
+!.env.example

@@ -1,31 +1,44 @@
-import { readFileSync, realpathSync } from "node:fs";
+import { realpathSync } from "node:fs";
 import { resolve, sep } from "node:path";
+import cloudflareConfig from "../cloudflare.config.ts";
+
+function resolveConfig(mode: string) {
+	if (typeof cloudflareConfig !== "function") {
+		throw new Error("cloudflare.config.ts must export a mode-aware defineConfig function");
+	}
+	return cloudflareConfig({ mode, isPreview: false });
+}
 
 export function verifyLocalBindings(statePath: string): void {
-	const config = JSON.parse(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
-	const local = config.env.local;
+	const prod = resolveConfig("production");
+	const test = resolveConfig("test");
 	const root = realpathSync(new URL("..", import.meta.url));
 	const state = realpathSync(statePath);
+	const testWorker = test.worker;
+	const prodWorker = prod.worker;
+	if (!testWorker || !prodWorker) {
+		throw new Error("Worker configuration is required in cloudflare.config.ts");
+	}
+	const testEnv = testWorker.env as Record<string, { value?: string; id?: string }> | undefined;
+	const prodEnv = prodWorker.env as Record<string, { value?: string; id?: string }> | undefined;
 	if (
-		process.env.CLOUDFLARE_ENV !== "local" ||
-		local.vars.RESOURCE_ENV !== "development" ||
-		local.vars.DATA_TARGET !== "local"
+		process.env.RESOURCE_ENV !== "test" ||
+		testEnv?.RESOURCE_ENV?.value !== "test" ||
+		testEnv?.DATA_TARGET?.value !== "local"
 	) {
-		throw new Error("Tests require CLOUDFLARE_ENV=local");
+		throw new Error("Tests require test mode with local DATA_TARGET");
 	}
-	if (!state.startsWith(resolve(root, ".wrangler/tests") + sep)) {
-		throw new Error("Tests require a fresh .wrangler/tests/<run> directory");
+	if (!state.startsWith(resolve(root, ".cloudflare/tests") + sep)) {
+		throw new Error("Tests require a fresh .cloudflare/tests/<run> directory");
 	}
-	if (local.routes.length || local.workers_dev || JSON.stringify(local).includes('"remote":true')) {
+	if (
+		testWorker.domains?.length ||
+		testWorker.workersDev ||
+		JSON.stringify(testWorker).includes('"remote":true')
+	) {
 		throw new Error("Tests cannot bind remote resources or routes");
 	}
-	if (
-		local.d1_databases.some((db: { database_id: string }) =>
-			config.d1_databases.some(
-				(prod: { database_id: string }) => db.database_id === prod.database_id,
-			),
-		)
-	) {
+	if (!testEnv?.DB?.id || testEnv.DB.id === prodEnv?.DB?.id) {
 		throw new Error("Local database IDs must differ from production");
 	}
 }

@@ -18,19 +18,9 @@ export default defineConfig({
 		tailwindcss(),
 		cloudflare({
 			viteEnvironment: { name: "worker" },
-			persistState: { path: testState ?? ".wrangler/state" },
-			remoteBindings: process.env.CLOUDFLARE_ENV === "devprod",
+			persistState: { path: testState ?? ".cloudflare/state" },
+			remoteBindings: !testState,
 			inspectorPort: false,
-			config: testState
-				? (config) => ({
-						vars: {
-							...config.vars,
-							RESOURCE_ENV: "test",
-							TEST_ACCESS_JWKS: process.env.LIFE_TEST_JWKS ?? "",
-							AI_SETTINGS_KEY: process.env.LIFE_TEST_AI_SETTINGS_KEY ?? "",
-						},
-					})
-				: undefined,
 		}),
 	],
 	server: {
@@ -43,7 +33,7 @@ export default defineConfig({
 		],
 		watch: {
 			ignored: [
-				"**/.wrangler/**",
+				"**/.cloudflare/**",
 				"**/coverage/**",
 				"**/test-results/**",
 				"**/playwright-report/**",

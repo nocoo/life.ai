@@ -24,10 +24,10 @@ await new Promise<void>((resolve, reject) => {
 	probe.once("error", () => reject(new Error(`Test port ${port} is already in use`)));
 	probe.listen(port, "127.0.0.1", () => probe.close(() => resolve()));
 });
-mkdirSync(".wrangler/tests", { recursive: true });
+mkdirSync(".cloudflare/tests", { recursive: true });
 mkdirSync(`test-results/${tier}`, { recursive: true });
-const state = mkdtempSync(resolve(".wrangler/tests", `${tier}-`));
-process.env.CLOUDFLARE_ENV = "local";
+const state = mkdtempSync(resolve(".cloudflare/tests", `${tier}-`));
+process.env.RESOURCE_ENV = "test";
 verifyLocalBindings(state);
 
 // A new key for each isolated run exercises real signature/claims verification without Access credentials.
@@ -101,7 +101,19 @@ try {
 	}
 	log = openSync(`test-results/${tier}/server.log`, "w");
 	server = Bun.spawn(
-		["node", "node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", String(port)],
+		[
+			"node",
+			"node_modules/cf/bin/cf",
+			"dev",
+			"--mode",
+			"test",
+			"--",
+			"--host",
+			"127.0.0.1",
+			"--port",
+			String(port),
+			"--strictPort",
+		],
 		{ env, stdout: log, stderr: log },
 	);
 	const started = Date.now();

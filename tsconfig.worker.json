@@ -9,6 +9,6 @@
 		"scripts/eval-diary.ts",
 		"src/models/time.ts",
 		"src/models/types.ts",
-		"worker-configuration.d.ts"
+		".cloudflare/types/index.d.ts"
 	]
 }
