@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.13 — 2026-12-20
+
+- Upgrade `@nocoo/basalt` from `^3.6.3` to `^3.7.0`, adopt `SidebarDrawer`, `SidebarProvider` `storageKey`, `SidebarSearch` `registerShortcut`, and structured `SidebarItem`.
+- Format `index.html` with `bun fmt` (`292af88`).
+
 ## v2.0.12 — 2026-12-19
 
 - Migrate formatting, linting, typechecking, and unit tests from Biome, `tsc`, and Vitest to native Bun 1.5 tooling (`bun fmt`, `bun lint`, `bun check`, and `bun test`) with `scripts/verify-lcov.ts`.
