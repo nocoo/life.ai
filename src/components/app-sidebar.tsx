@@ -13,31 +13,23 @@ import {
 	SidebarFooter,
 	SidebarGroup,
 	SidebarHeader,
-	SidebarIconItem,
 	SidebarItem,
 	SidebarNav,
-	SidebarProvider,
 	SidebarSearch,
 	SidebarToggle,
 	SidebarUser,
-	Tooltip,
-	TooltipContent,
 	TooltipProvider,
-	TooltipTrigger,
 } from "@nocoo/basalt";
-import { useSidebar } from "@nocoo/basalt/components/sidebar";
-import { Search } from "@nocoo/basalt/icons";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import type { Session } from "../models/types";
 import { sessionInitials } from "../viewmodels/session-view-model";
 import { APP_VERSION } from "./app-version";
 import { APP_NAME, BRAND_MARK_SRC } from "./brand";
-import { NAV_GROUPS, NAV_ITEMS, type NavGroup } from "./navigation";
+import { NAV_GROUPS, type NavGroup } from "./navigation";
 
 const ACCESS_LOGOUT_URL = "/cdn-cgi/access/logout";
-const SIDEBAR_COLLAPSED_KEY = "life.ai:sidebar-collapsed";
-type SidebarCollapsedPreference = "false" | "true";
+export const SIDEBAR_COLLAPSED_KEY = "life.ai:sidebar-collapsed";
 
 interface AppSidebarBodyProps {
 	variant?: "desktop" | "mobile";
@@ -54,28 +46,6 @@ export type AppSidebarProps = AppSidebarBodyProps & {
 	ariaLabel: string;
 };
 
-export function PersistedSidebarProvider({ children }: { children: ReactNode }) {
-	const [stored, setStored] = useState<SidebarCollapsedPreference>(() => {
-		if (typeof window === "undefined") {
-			return "false";
-		}
-		const value = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
-		return value === "true" || value === "false" ? value : "false";
-	});
-	const collapsed = stored === "true";
-	const onCollapsedChange = useCallback((next: boolean) => {
-		const preference: SidebarCollapsedPreference = next ? "true" : "false";
-		setStored(preference);
-		localStorage.setItem(SIDEBAR_COLLAPSED_KEY, preference);
-	}, []);
-
-	return (
-		<SidebarProvider collapsed={collapsed} onCollapsedChange={onCollapsedChange}>
-			{children}
-		</SidebarProvider>
-	);
-}
-
 function AppSidebarBody({
 	variant,
 	enableShortcut = true,
@@ -89,23 +59,7 @@ function AppSidebarBody({
 	const location = useLocation();
 	const routerNavigate = useNavigate();
 	const [searchOpen, setSearchOpen] = useState(false);
-	const { collapsed, peek, peeking } = useSidebar();
-	const railCollapsed = collapsed && !(peek && peeking);
 	const pathname = location.pathname;
-
-	useEffect(() => {
-		if (!enableShortcut) {
-			return;
-		}
-		const onKeyDown = (event: KeyboardEvent) => {
-			if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-				event.preventDefault();
-				setSearchOpen((open) => !open);
-			}
-		};
-		document.addEventListener("keydown", onKeyDown);
-		return () => document.removeEventListener("keydown", onKeyDown);
-	}, [enableShortcut]);
 
 	const navigate = useCallback(
 		(href: string) => {
@@ -128,12 +82,11 @@ function AppSidebarBody({
 			{group.items.map((item) => (
 				<SidebarItem
 					key={item.href}
+					icon={<item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />}
+					label={item.label}
 					active={pathname === item.href}
 					onClick={() => navigate(item.href)}
-				>
-					<item.icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-					<span className="flex-1 truncate text-left">{item.label}</span>
-				</SidebarItem>
+				/>
 			))}
 		</SidebarGroup>
 	);
@@ -159,46 +112,16 @@ function AppSidebarBody({
 				/>
 			</SidebarHeader>
 			<SidebarNav aria-label="页面">
-				{!railCollapsed ? (
-					<SidebarSearch
-						onClick={(event) => {
-							event.preventDefault();
-							setSearchOpen(true);
-						}}
-					>
-						搜索
-					</SidebarSearch>
-				) : null}
-				{railCollapsed
-					? [
-							<Tooltip key="search" delayDuration={0}>
-								<TooltipTrigger asChild>
-									<SidebarIconItem onClick={() => setSearchOpen(true)} aria-label="搜索 (⌘K)">
-										<Search className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-									</SidebarIconItem>
-								</TooltipTrigger>
-								<TooltipContent side="right" sideOffset={8}>
-									搜索 (⌘K)
-								</TooltipContent>
-							</Tooltip>,
-							...NAV_ITEMS.map((item) => (
-								<Tooltip key={item.href} delayDuration={0}>
-									<TooltipTrigger asChild>
-										<SidebarIconItem
-											active={pathname === item.href}
-											aria-label={item.label}
-											onClick={() => navigate(item.href)}
-										>
-											<item.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-										</SidebarIconItem>
-									</TooltipTrigger>
-									<TooltipContent side="right" sideOffset={8}>
-										{item.label}
-									</TooltipContent>
-								</Tooltip>
-							)),
-						]
-					: NAV_GROUPS.map(renderGroup)}
+				<SidebarSearch
+					registerShortcut={enableShortcut}
+					onClick={(event) => {
+						event.preventDefault();
+						setSearchOpen(true);
+					}}
+				>
+					搜索
+				</SidebarSearch>
+				{NAV_GROUPS.map(renderGroup)}
 			</SidebarNav>
 			<SidebarFooter>
 				<SidebarUser

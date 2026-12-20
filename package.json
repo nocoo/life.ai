@@ -51,7 +51,7 @@
 	"dependencies": {
 		"@ai-sdk/anthropic": "4.0.115",
 		"@ai-sdk/openai": "4.0.130",
-		"@nocoo/basalt": "^3.6.3",
+		"@nocoo/basalt": "^3.7.0",
 		"@nocoo/next-ai": "0.4.0",
 		"@zip.js/zip.js": "2.25.1",
 		"ai": "7.1.1",
