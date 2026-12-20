@@ -31,7 +31,7 @@
         "@testing-library/react": "16.3.3",
         "@types/bun": "1.5.0",
         "@types/leaflet": "1.9.23",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "@types/papaparse": "5.5.2",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
@@ -387,7 +387,7 @@
 
     "@types/leaflet": ["@types/leaflet@1.9.23", "", { "dependencies": { "@types/geojson": "*" } }, "sha512-rpvCoR7fQ2I4tFGIDjuyRAXl25e9YiJ9eE7AdJY5aJF8tkgg4ph3fRb9zafM6ZB1YO5LYziZQwh/vW3IOat/+Q=="],
 
-    "@types/node": ["@types/node@26.6.11", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ=="],
+    "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
     "@types/papaparse": ["@types/papaparse@5.5.2", "", { "dependencies": { "@types/node": "*" } }, "sha1-y0UKHNGD3rQ3KOWT6xrC2mD0+k0="],
 
