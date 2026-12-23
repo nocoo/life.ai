@@ -84,7 +84,7 @@
 		"fake-indexeddb": "6.2.9",
 		"jsdom": "31.3.0",
 		"tailwindcss": "4.3.5",
-		"vite": "8.4.4"
+		"vite": "8.4.5"
 	},
 	"overrides": {
 		"undici": "7.30.1",
