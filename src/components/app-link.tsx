@@ -1,25 +1,22 @@
-import type { ReactNode } from "react";
+import { type AnchorHTMLAttributes, forwardRef } from "react";
 import { Link } from "react-router";
 
-export function AppLink({
-	href,
-	className,
-	children,
-}: {
-	href: string;
-	className?: string;
-	children?: ReactNode;
-}) {
-	if (/^(?:https?:|mailto:|tel:|\/\/)/.test(href)) {
+const EXTERNAL_OR_SERVER_HREF = /^(?:https?:|mailto:|tel:|\/\/|\/cdn-cgi\/)/;
+
+export const AppLink = forwardRef<
+	HTMLAnchorElement,
+	AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>(function AppLink({ href, className, children, ...props }, ref) {
+	if (EXTERNAL_OR_SERVER_HREF.test(href)) {
 		return (
-			<a href={href} className={className}>
+			<a ref={ref} href={href} className={className} {...props}>
 				{children}
 			</a>
 		);
 	}
 	return (
-		<Link to={href} className={className}>
+		<Link ref={ref} to={href} className={className} {...props}>
 			{children}
 		</Link>
 	);
-}
+});
