@@ -34,12 +34,6 @@
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	[data-basalt-sidebar] {
-		transition: none;
-	}
-}
-
 .story-page {
 	--story-body: hsl(var(--basalt-chart-green));
 	--story-route: hsl(var(--basalt-chart-blue));
@@ -309,8 +303,8 @@
 .story-branch {
 	position: relative;
 	min-width: 0;
+	/* Allow horizontal timeline stem connectors (::before / ::after) to reach the trunk rail. */
 	overflow: visible;
-	padding: 14px 18px;
 }
 
 .story-card,
@@ -325,9 +319,8 @@
 		0 8px 22px -14px hsl(0 0% 0% / 0.22);
 }
 
-/* Overlay the material on Basalt's nested surface fill without replacing that fill. */
-:is([data-basalt-surface-root], .story-map-dialog)
-	:is(.story-card, .story-branch)[data-basalt-surface] {
+/* Overlay the editorial material on Basalt's nested surface fill without private Basalt selectors. */
+:is(.story-page, .story-map-dialog) :is(.story-card, .story-branch) {
 	background-image:
 		repeating-linear-gradient(
 			125deg,
@@ -1094,9 +1087,6 @@
 		padding-inline: 0;
 		--story-rail: 66px;
 	}
-	.story-branch {
-		padding: 16px;
-	}
 	.story-period {
 		flex-basis: 100%;
 		margin-left: 21px;
@@ -1189,10 +1179,6 @@
 	.story-lane-left .story-continuation {
 		justify-content: flex-start;
 		flex-direction: row;
-	}
-	.story-branch {
-		padding: 14px;
-		border-radius: 8px;
 	}
 	.story-period {
 		font-size: 10px;
