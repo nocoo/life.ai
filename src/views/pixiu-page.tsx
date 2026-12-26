@@ -143,7 +143,7 @@ export function PixiuPage() {
 									/>
 								) : null}
 							</LayerCard.Body>
-							<LayerCard.Footer className="flex flex-wrap gap-3">
+							<LayerCard.Footer>
 								<Button
 									onClick={() => void state.upload()}
 									loading={status === "uploading"}

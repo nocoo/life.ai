@@ -26,12 +26,12 @@ export function PageFallback() {
 					filters={
 						<div className="flex flex-wrap gap-3" aria-hidden="true">
 							{["date", "source", "radius", "map"].map((control) => (
-								<Skeleton key={control} className="h-9 max-w-48 rounded-md" />
+								<Skeleton key={control} variant="block" className="h-9 max-w-48" />
 							))}
 						</div>
 					}
 				/>
-				<Skeleton className="mb-6 h-9 max-w-80 rounded-md" />
+				<Skeleton variant="block" className="mb-6 h-9 max-w-80" />
 				<TimelineSkeleton />
 			</div>
 		);
@@ -43,7 +43,7 @@ export function PageFallback() {
 				description={meta.description}
 				actions={
 					pathname.startsWith("/data") ? (
-						<Skeleton width={144} className="h-9 rounded-md" />
+						<Skeleton variant="block" width={144} className="h-9" />
 					) : undefined
 				}
 			/>

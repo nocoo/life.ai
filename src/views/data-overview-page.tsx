@@ -20,6 +20,7 @@ import {
 	GRID_PROPS,
 	getChartColor,
 } from "@nocoo/basalt/components/chart";
+import { Empty } from "@nocoo/basalt/components/empty";
 import { LayerCard } from "@nocoo/basalt/components/layer-card";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { ScrollArea } from "@nocoo/basalt/components/scroll-area";
@@ -290,7 +291,8 @@ function ProviderComparison({
 						<ChartLegend items={[{ key: metric, label: selected.label, color }]} shape="bar" />
 					</div>
 				) : (
-					<LayerCard.Empty
+					<Empty
+						size="sm"
 						title="还没有导入数据"
 						description="从一份 Footprint GPX 开始，把走过的路放回每天的故事里。"
 						action={

@@ -72,7 +72,7 @@ export function CacheManager({ day }: { day: string }) {
 						onValueChange={(value) => setScope(value as CacheQuery["scope"])}
 						disabled={clearing !== null}
 					>
-						<SelectTrigger aria-label="缓存日期范围" className="w-[220px]">
+						<SelectTrigger aria-label="缓存日期范围" className="w-56">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
@@ -102,7 +102,7 @@ export function CacheManager({ day }: { day: string }) {
 					{overview?.entries.map((entry) => {
 						const Icon = ICONS[entry.kind];
 						return (
-							<LayerCard key={entry.kind} className="p-3" data-cache-kind={entry.kind}>
+							<LayerCard key={entry.kind} padding="sm" data-cache-kind={entry.kind}>
 								<div className="flex items-center justify-between gap-3">
 									<div className="min-w-0 space-y-1">
 										<div className="flex flex-wrap items-center gap-2 text-sm font-medium">

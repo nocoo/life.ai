@@ -201,7 +201,7 @@ export default function DayRecords({
 						getRowId={getRowId}
 						pageSize={50}
 						defaultSort={{ id: isFinance ? "日期" : "time", dir: "asc" }}
-						className={isLocation ? "min-w-[68rem]" : "min-w-[48rem]"}
+						className={isLocation ? "min-w-272" : "min-w-192"}
 						empty={`这一天没有${title}。`}
 					/>
 				</LayerCard.Body>

@@ -57,7 +57,7 @@ export function DaySourcesPage() {
 						const keyLabel = provider === "github" ? "GitHub PAT" : "Gecko API Key";
 						return (
 							<LayerCard key={provider} data-day-source={provider}>
-								<LayerCard.Header className="flex items-center justify-between gap-3">
+								<LayerCard.Header>
 									<div className="flex items-center gap-3">
 										<Icon size={20} aria-hidden="true" />
 										<Text as="h2" variant="heading" size="md">

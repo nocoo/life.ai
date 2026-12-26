@@ -1,5 +1,4 @@
 import { Button, LayerCard, Text } from "@nocoo/basalt";
-import { Empty } from "@nocoo/basalt/components/empty";
 import { Map as MapIcon } from "@nocoo/basalt/icons";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
@@ -269,47 +268,47 @@ export function DayMap({
 					}
 				/>
 			</LayerCard.Header>
-			<LayerCard.Body>
-				{mapError && hasPoints ? (
-					<div className="flex flex-col items-start gap-3">
-						<Text as="p" size="sm" tone="muted">
-							{mapError}
-						</Text>
-						<Button
-							onClick={() => {
-								setMapError(null);
-								setAttempt((value) => value + 1);
-							}}
-						>
-							重试
-						</Button>
-					</div>
-				) : null}
-				{hasPoints ? (
+			{hasPoints ? (
+				<LayerCard.Body>
+					{mapError ? (
+						<div className="flex flex-col items-start gap-3">
+							<Text as="p" size="sm" tone="muted">
+								{mapError}
+							</Text>
+							<Button
+								onClick={() => {
+									setMapError(null);
+									setAttempt((value) => value + 1);
+								}}
+							>
+								重试
+							</Button>
+						</div>
+					) : null}
 					<div
 						ref={containerRef}
-						className={`story-map-canvas w-full overflow-hidden rounded-md${compact ? " story-map-compact" : ""}`}
+						className={`story-map-canvas w-full overflow-hidden rounded-basalt-md${compact ? " story-map-compact" : ""}`}
 						hidden={Boolean(mapError)}
 						role="application"
 						aria-label={label}
 					/>
-				) : (
-					<Empty title="没有位置记录" description="导入 footprint GPX 后会显示轨迹。" />
-				)}
-				{hasPoints && (showPoints || Boolean(places?.length)) ? (
-					<section className="story-map-legend" aria-label="地图速度图例">
-						<Text size="xs" tone="muted">
-							估算速度 · km/h
-						</Text>
-						{Object.entries(SPEED_STYLE).map(([band, style]) => (
-							<span key={band} className={`story-speed-key story-speed-${band}`}>
-								<i aria-hidden="true" />
-								{style.label} {style.range}
-							</span>
-						))}
-					</section>
-				) : null}
-			</LayerCard.Body>
+					{showPoints || Boolean(places?.length) ? (
+						<section className="story-map-legend" aria-label="地图速度图例">
+							<Text size="xs" tone="muted">
+								估算速度 · km/h
+							</Text>
+							{Object.entries(SPEED_STYLE).map(([band, style]) => (
+								<span key={band} className={`story-speed-key story-speed-${band}`}>
+									<i aria-hidden="true" />
+									{style.label} {style.range}
+								</span>
+							))}
+						</section>
+					) : null}
+				</LayerCard.Body>
+			) : (
+				<LayerCard.Empty title="没有位置记录" description="导入 footprint GPX 后会显示轨迹。" />
+			)}
 		</LayerCard>
 	);
 }

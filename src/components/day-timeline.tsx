@@ -7,6 +7,7 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
+	DialogHeader,
 	DialogTitle,
 	LayerCard,
 	Text,
@@ -563,11 +564,13 @@ export function DayTimelineView({
 					if (!open) setMapDetail(null);
 				}}
 			>
-				<DialogContent className="story-map-dialog sm:max-w-3xl">
-					<DialogTitle>这一段足迹</DialogTitle>
-					<DialogDescription>
-						{mapDetail?.period ?? "全天位置记录"} · {mapDetail?.events[0]?.sourceName}
-					</DialogDescription>
+				<DialogContent size="xl" className="story-map-dialog">
+					<DialogHeader>
+						<DialogTitle>这一段足迹</DialogTitle>
+						<DialogDescription>
+							{mapDetail?.period ?? "全天位置记录"} · {mapDetail?.events[0]?.sourceName}
+						</DialogDescription>
+					</DialogHeader>
 					{mapDetail ? (
 						<DayMap insights={mapDetail.insights} showPoints label="所选时段足迹地图" />
 					) : null}

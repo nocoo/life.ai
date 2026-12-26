@@ -25,13 +25,15 @@ function SkeletonCard({
 	title,
 	children,
 	className,
+	cardClassName,
 }: {
 	title: string;
 	children: ReactNode;
 	className?: string;
+	cardClassName?: string;
 }) {
 	return (
-		<LayerCard>
+		<LayerCard className={cardClassName}>
 			<LayerCard.Header>
 				<Text as="h2" variant="heading" size="md">
 					{title}
@@ -60,10 +62,10 @@ export function FormSkeleton({ fields }: { fields: readonly string[] }) {
 					<Text as="p" size="sm">
 						{field}
 					</Text>
-					<Skeleton className="h-9 rounded-md" />
+					<Skeleton variant="block" className="h-9" />
 				</div>
 			))}
-			<Skeleton className="h-9 max-w-28 rounded-md" />
+			<Skeleton variant="block" className="h-9 max-w-28" />
 		</div>
 	);
 }
@@ -129,7 +131,7 @@ export function DaySourcesSkeleton() {
 				<Text as="p" size="sm" tone="muted">
 					公开数据，无须账号或密钥。
 				</Text>
-				<Skeleton className="h-9 max-w-28 rounded-md" />
+				<Skeleton variant="block" className="h-9 max-w-28" />
 			</SkeletonCard>
 			<SkeletonCard title="GitHub">
 				<TextLines />
@@ -212,11 +214,11 @@ export function DataOverviewSkeleton() {
 			</div>
 			<SkeletonCard title="按月记录量">
 				<Skeleton className="h-5" />
-				<Skeleton className="data-overview-history-plot rounded-md" />
+				<Skeleton variant="block" className="data-overview-history-plot" />
 				<Skeleton width="65%" className="h-4 max-w-80" />
 			</SkeletonCard>
 			<SkeletonCard title="来源对照" className="data-overview-comparison-layout">
-				<Skeleton className="data-overview-plot rounded-md" />
+				<Skeleton variant="block" className="data-overview-plot" />
 				<TableSkeleton columns={5} minWidth="520px" />
 			</SkeletonCard>
 		</LoadingRegion>
@@ -228,7 +230,7 @@ export function DiarySkeleton() {
 		<LoadingRegion label="正在读取 AI 总结" className="space-y-5">
 			<TextLines />
 			<TextLines />
-			<Skeleton className="h-8 max-w-28 rounded-md" />
+			<Skeleton variant="block" className="h-8 max-w-28" />
 		</LoadingRegion>
 	);
 }
@@ -274,9 +276,9 @@ export function TargetSkeleton() {
 
 export function MapSkeleton() {
 	return (
-		<LoadingRegion label="正在读取运动路线" className="story-map story-card">
-			<SkeletonCard title="运动路线">
-				<Skeleton className="story-map-canvas story-map-compact rounded-md" />
+		<LoadingRegion label="正在读取运动路线">
+			<SkeletonCard title="运动路线" cardClassName="story-map story-card">
+				<Skeleton variant="block" className="story-map-canvas story-map-compact" />
 			</SkeletonCard>
 		</LoadingRegion>
 	);
@@ -285,11 +287,11 @@ export function MapSkeleton() {
 export function EcgSkeleton() {
 	return (
 		<LoadingRegion label="正在读取心电波形" className="health-story-ecg-wrap">
-			<Skeleton className="health-story-ecg rounded-md" />
+			<Skeleton variant="block" className="health-story-ecg" />
 			<div className="health-story-ecg-nav" aria-hidden="true">
-				<Skeleton className="h-8 max-w-20 rounded-md" />
+				<Skeleton variant="block" className="h-8 max-w-20" />
 				<Skeleton width="65%" className="h-4 max-w-32" />
-				<Skeleton className="h-8 max-w-20 rounded-md" />
+				<Skeleton variant="block" className="h-8 max-w-20" />
 			</div>
 		</LoadingRegion>
 	);
@@ -383,8 +385,8 @@ export function ImportPageSkeleton({
 					provider === "footprint" ? "选择 GPX" : provider === "pixiu" ? "选择 CSV" : "选择导出文件"
 				}
 			>
-				<Skeleton className="h-44 rounded-md" />
-				{provider === "apple-health" ? <Skeleton className="h-20 rounded-md" /> : null}
+				<Skeleton variant="block" className="h-44" />
+				{provider === "apple-health" ? <Skeleton variant="block" className="h-20" /> : null}
 				<Skeleton width="65%" className="h-5" />
 			</SkeletonCard>
 			<div className="min-w-0 space-y-6">
@@ -408,11 +410,11 @@ export function JournalImportSkeleton() {
 	return (
 		<LoadingRegion label="正在加载日记导入" className="space-y-6">
 			<SkeletonCard title="来源与文件">
-				<Skeleton className="h-44 rounded-md" />
-				<Skeleton className="h-9 max-w-64 rounded-md" />
+				<Skeleton variant="block" className="h-44" />
+				<Skeleton variant="block" className="h-9 max-w-64" />
 			</SkeletonCard>
 			<SkeletonCard title="进度">
-				<Skeleton className="h-16 rounded-md" />
+				<Skeleton variant="block" className="h-16" />
 			</SkeletonCard>
 		</LoadingRegion>
 	);

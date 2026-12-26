@@ -94,12 +94,14 @@ export function ConnectPage() {
 			{createdSecret ? (
 				<LayerCard outlined>
 					<LayerCard.Header>
-						<Text as="h2" variant="heading" size="md">
-							请立即保存令牌
-						</Text>
-						<Text as="p" size="sm" tone="muted">
-							{createdSecret.name} 的明文只显示这一次。关闭后无法再次查看。
-						</Text>
+						<div className="space-y-1">
+							<Text as="h2" variant="heading" size="md">
+								请立即保存令牌
+							</Text>
+							<Text as="p" size="sm" tone="muted">
+								{createdSecret.name} 的明文只显示这一次。关闭后无法再次查看。
+							</Text>
+						</div>
 					</LayerCard.Header>
 					<LayerCard.Body className="space-y-3">
 						<Banner
@@ -176,28 +178,26 @@ export function ConnectPage() {
 						已签发
 					</Text>
 				</LayerCard.Header>
-				<LayerCard.Body className="space-y-3">
-					{(status === "idle" || status === "loading") && connects.length === 0 ? (
-						<ConnectListSkeleton />
-					) : null}
-					{status === "ready" && connects.length === 0 ? (
-						<LayerCard.Empty
-							title="还没有令牌"
-							description="创建一个只写令牌，从机器按小时写入。"
-						/>
-					) : null}
-					{connects.map((connect) => (
-						<ConnectRow
-							key={connect.id}
-							connect={connect}
-							revokingId={revokingId}
-							onRevoke={(id) => {
-								const target = connects.find((item) => item.id === id) ?? null;
-								setPendingRevoke(target);
-							}}
-						/>
-					))}
-				</LayerCard.Body>
+				{status === "ready" && connects.length === 0 ? (
+					<LayerCard.Empty title="还没有令牌" description="创建一个只写令牌，从机器按小时写入。" />
+				) : (
+					<LayerCard.Body className="space-y-3">
+						{(status === "idle" || status === "loading") && connects.length === 0 ? (
+							<ConnectListSkeleton />
+						) : null}
+						{connects.map((connect) => (
+							<ConnectRow
+								key={connect.id}
+								connect={connect}
+								revokingId={revokingId}
+								onRevoke={(id) => {
+									const target = connects.find((item) => item.id === id) ?? null;
+									setPendingRevoke(target);
+								}}
+							/>
+						))}
+					</LayerCard.Body>
+				)}
 			</LayerCard>
 			<ConfirmDialog
 				open={pendingRevoke !== null}

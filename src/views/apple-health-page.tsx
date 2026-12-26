@@ -145,8 +145,8 @@ export function AppleHealthPage() {
 								}}
 							/>
 
-							<div className="apple-health-folder-action flex items-center justify-between gap-3 rounded-lg border border-dashed border-basalt-border p-3">
-								<div className="space-y-0.5">
+							<div className="apple-health-folder-action flex items-center justify-between gap-3 rounded-basalt-md border border-dashed border-basalt-border p-3">
+								<div className="space-y-1">
 									<Text as="p" size="sm" bold>
 										选择已解压的文件夹
 									</Text>
@@ -159,9 +159,9 @@ export function AppleHealthPage() {
 									variant="outline"
 									size="sm"
 									disabled={busy}
+									icon={<FolderUp size={16} strokeWidth={1.5} aria-hidden="true" />}
 									onClick={() => folderInputRef.current?.click()}
 								>
-									<FolderUp size={16} strokeWidth={1.5} className="mr-1.5" aria-hidden="true" />
 									选择文件夹
 								</Button>
 							</div>
@@ -270,7 +270,7 @@ export function AppleHealthPage() {
 											查看数据提示（{preview.warnings.length} 条）
 										</CollapsibleTrigger>
 										<CollapsibleContent unstyled>
-											<div className="mt-2 space-y-1 rounded bg-basalt-muted p-3 text-xs text-basalt-muted-foreground">
+											<div className="mt-2 space-y-1 rounded-basalt-md bg-basalt-muted p-3 text-xs text-basalt-muted-foreground">
 												{preview.warnings.map((w, idx) => (
 													// biome-ignore lint/suspicious/noArrayIndexKey: warnings are static strings
 													<div key={idx}>• {w}</div>
@@ -281,7 +281,7 @@ export function AppleHealthPage() {
 								) : null}
 
 								{receipt ? (
-									<div className="rounded-lg bg-basalt-muted p-4 space-y-2">
+									<div className="space-y-2 rounded-basalt-md bg-basalt-muted p-4">
 										<Text as="p" size="sm" bold>
 											写入回执统计
 										</Text>

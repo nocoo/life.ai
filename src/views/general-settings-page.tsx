@@ -81,7 +81,7 @@ export function GeneralSettingsPage() {
 						<Button
 							size="sm"
 							variant="outline"
-							className="shrink-0 whitespace-nowrap text-basalt-foreground"
+							className="shrink-0 whitespace-nowrap"
 							disabled={busy || !canAdd || Boolean(placeDraft)}
 							onClick={() => {
 								const seed = timelineStore.getState().story?.places.representativePlace?.anchor;
@@ -200,16 +200,16 @@ export function GeneralSettingsPage() {
 
 				<LayerCard>
 					<LayerCard.Header>
-						<div className="flex min-w-0 items-start gap-3">
-							<Moon className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-							<div className="min-w-0">
+						<div className="min-w-0 space-y-2">
+							<div className="flex min-w-0 items-center gap-3">
+								<Moon className="h-5 w-5 shrink-0" strokeWidth={1.6} aria-hidden="true" />
 								<Text as="h2" variant="heading" size="md">
 									惯常作息
 								</Text>
-								<Text as="p" size="sm" tone="muted">
-									这是你通常入睡和起床的时间，用来理解生活节奏。它不是某天手表量到的睡眠，也可以随时关掉。
-								</Text>
 							</div>
+							<Text as="p" size="sm" tone="muted">
+								这是你通常入睡和起床的时间，用来理解生活节奏。它不是某天手表量到的睡眠，也可以随时关掉。
+							</Text>
 						</div>
 					</LayerCard.Header>
 					<LayerCard.Body className="space-y-4">

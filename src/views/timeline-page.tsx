@@ -172,7 +172,7 @@ export function TimelinePage() {
 							value={sourceId}
 							onValueChange={(value) => void timelineStore.getState().selectSource(value)}
 						>
-							<SelectTrigger aria-label="按来源筛选" className="w-[220px]">
+							<SelectTrigger aria-label="按来源筛选" className="w-56">
 								<SelectValue placeholder="全部来源" />
 							</SelectTrigger>
 							<SelectContent>
@@ -192,7 +192,7 @@ export function TimelinePage() {
 										timelineStore.getState().selectRadius(Number(value) as 5 | 10)
 									}
 								>
-									<SelectTrigger aria-label="位置分组范围" className="w-[160px]">
+									<SelectTrigger aria-label="位置分组范围" className="w-40">
 										<SelectValue />
 									</SelectTrigger>
 									<SelectContent>
@@ -206,7 +206,7 @@ export function TimelinePage() {
 										timelineStore.getState().selectMapMode(value as TimelineMapMode)
 									}
 								>
-									<SelectTrigger aria-label="时间线地图" className="w-[200px]">
+									<SelectTrigger aria-label="时间线地图" className="w-52">
 										<SelectValue />
 									</SelectTrigger>
 									<SelectContent>
