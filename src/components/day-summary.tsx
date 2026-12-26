@@ -6,6 +6,7 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
+	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 	Field,
@@ -13,6 +14,7 @@ import {
 	Text,
 } from "@nocoo/basalt";
 import { Banner } from "@nocoo/basalt/components/banner";
+import { Textarea } from "@nocoo/basalt/components/textarea";
 import { GitFork, Monitor, NotebookPen, Sparkles } from "@nocoo/basalt/icons";
 import { useNavigate } from "react-router";
 import { useStore } from "zustand";
@@ -215,9 +217,9 @@ export function DaySummaryCard({ query }: { query: DaySummaryQuery }) {
 									</DialogDescription>
 								</DialogHeader>
 								<Field label="修改意见（可选）" htmlFor="diary-revision">
-									<textarea
+									<Textarea
 										id="diary-revision"
-										className="min-h-24 w-full rounded-basalt-md border border-basalt-border bg-basalt-background px-3 py-2 text-sm"
+										rows={4}
 										value={revisionText}
 										onChange={(event) =>
 											daySummaryStore.getState().setRevisionText(event.target.value)
@@ -226,7 +228,7 @@ export function DaySummaryCard({ query }: { query: DaySummaryQuery }) {
 										placeholder="例如：少写步数，多写晚上在书店的事。"
 									/>
 								</Field>
-								<div className="mt-4 flex justify-end gap-2">
+								<DialogFooter>
 									<Button
 										variant="ghost"
 										size="sm"
@@ -241,7 +243,7 @@ export function DaySummaryCard({ query }: { query: DaySummaryQuery }) {
 									>
 										生成
 									</Button>
-								</div>
+								</DialogFooter>
 							</DialogContent>
 						</Dialog>
 					</>
