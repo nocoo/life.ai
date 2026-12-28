@@ -49,7 +49,7 @@
 		"diary:eval": "bun scripts/eval-diary.ts"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "4.0.125",
+		"@ai-sdk/anthropic": "4.0.129",
 		"@ai-sdk/openai": "4.0.144",
 		"@nocoo/basalt": "^3.10.0",
 		"@nocoo/next-ai": "0.4.0",
