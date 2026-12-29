@@ -1,5 +1,5 @@
 import type { SQLInputValue } from "node:sqlite";
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, vi } from "bun:test";
 import type { Connect, EventPage, IngestReceipt, Source } from "../../src/models/types.js";
 import {
 	handleDeleteConnect,
@@ -59,9 +59,9 @@ function createInMemoryD1() {
 				bind(...args: unknown[]) {
 					return {
 						async first<T>(): Promise<T | null> {
-							if (sql.includes("SELECT 1 as alive")) {
+							if (sql.includes("SELECT 1 AS ok")) {
 								if (failLiveQuery) throw new Error("DB offline");
-								return { alive: 1 } as unknown as T;
+								return { ok: 1 } as unknown as T;
 							}
 							if (
 								sql.includes(
@@ -298,9 +298,9 @@ function createInMemoryD1() {
 					};
 				},
 				async first<T>(): Promise<T | null> {
-					if (sql.includes("SELECT 1 as alive")) {
+					if (sql.includes("SELECT 1 AS ok")) {
 						if (failLiveQuery) throw new Error("DB offline");
-						return { alive: 1 } as unknown as T;
+						return { ok: 1 } as unknown as T;
 					}
 					return null;
 				},
@@ -430,36 +430,85 @@ describe("worker/routes", () => {
 		expect(jsonNull.data.avatar).toBeNull();
 	});
 
-	it("handleGetLive returns 200 when DB is ok and 503 when DB fails", async () => {
-		const db = createInMemoryD1();
-		const env = createWorkerEnv(db);
+	it("handleGetLive returns 200 with contract headers when DB is ok and 503 down on missing binding, failure, or timeout", async () => {
+		const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+		try {
+			const db = createInMemoryD1();
+			const env = createWorkerEnv(db);
 
-		const resOk = await handleGetLive(env, "1.0.0");
-		expect(resOk.status).toBe(200);
-		const jsonOk = (await resOk.json()) as { status: string; version: string; database: string };
-		expect(jsonOk.status).toBe("ok");
-		expect(jsonOk.version).toBe("1.0.0");
-		expect(jsonOk.database).toBe("ok");
+			const resOk = await handleGetLive(env, "1.0.0");
+			expect(resOk.status).toBe(200);
+			expect(resOk.headers.get("content-type")).toBe("application/json; charset=utf-8");
+			expect(resOk.headers.get("cache-control")).toBe("no-store");
+			expect(resOk.headers.get("x-content-type-options")).toBe("nosniff");
+			expect(resOk.headers.get("x-robots-tag")).toBe("noindex");
+			const jsonOk = (await resOk.json()) as {
+				status: string;
+				version: string;
+				database: string;
+				checks: { db: string };
+			};
+			expect(jsonOk.status).toBe("ok");
+			expect(jsonOk.version).toBe("1.0.0");
+			expect(jsonOk.database).toBe("ok");
+			expect(jsonOk.checks).toEqual({ db: "ok" });
 
-		db.setFailLiveQuery(true);
-		const resFail = await handleGetLive(env, "1.0.0");
-		expect(resFail.status).toBe(503);
-		const jsonFail = (await resFail.json()) as { status: string; database: string };
-		expect(jsonFail.status).toBe("error");
-		expect(jsonFail.database).toBe("error");
+			db.setFailLiveQuery(true);
+			const resFail = await handleGetLive(env, "1.0.0");
+			expect(resFail.status).toBe(503);
+			const jsonFail = (await resFail.json()) as {
+				status: string;
+				database: string;
+				checks: { db: string };
+			};
+			expect(jsonFail.status).toBe("down");
+			expect(jsonFail.database).toBe("error");
+			expect(jsonFail.checks).toEqual({ db: "error" });
 
-		// DB returning null or alive != 1
-		const dbNotAlive = {
-			prepare() {
-				return {
-					async first() {
-						return { alive: 0 };
-					},
-				};
-			},
-		} as unknown as D1Database;
-		const resNotAlive = await handleGetLive(createWorkerEnv(dbNotAlive), "1.0.0");
-		expect(resNotAlive.status).toBe(503);
+			// Missing DB binding
+			const resMissing = await handleGetLive(
+				{ ...env, DB: undefined as unknown as D1Database },
+				"1.0.0",
+			);
+			expect(resMissing.status).toBe(503);
+			expect(await resMissing.json()).toMatchObject({
+				status: "down",
+				database: "error",
+				checks: { db: "error" },
+			});
+			expect(errSpy).toHaveBeenCalledWith("live_check_missing_binding", "DB");
+
+			// DB returning ok != 1
+			const dbNotOk = {
+				prepare() {
+					return {
+						async first() {
+							return { ok: 0 };
+						},
+					};
+				},
+			} as unknown as D1Database;
+			const resNotOk = await handleGetLive(createWorkerEnv(dbNotOk), "1.0.0");
+			expect(resNotOk.status).toBe(503);
+			expect(await resNotOk.json()).toMatchObject({ status: "down", checks: { db: "error" } });
+
+			// Shared deadline timeout
+			const dbHanging = {
+				prepare() {
+					return {
+						first() {
+							return new Promise(() => {});
+						},
+					};
+				},
+			} as unknown as D1Database;
+			const resTimeout = await handleGetLive(createWorkerEnv(dbHanging), "1.0.0", 25);
+			expect(resTimeout.status).toBe(503);
+			expect(await resTimeout.json()).toMatchObject({ status: "down", checks: { db: "error" } });
+			expect(errSpy).toHaveBeenCalledWith("live_check_db_failed", "live_timeout");
+		} finally {
+			errSpy.mockRestore();
+		}
 	});
 
 	describe("connects lifecycle and race-free ingest", () => {

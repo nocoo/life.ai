@@ -145,15 +145,20 @@ async function importBatch(source: string, records: Partial<ImportRecord>[]) {
 await scenario("public health runs a real D1 query and reports the root version", async () => {
 	const response = await request("/api/live", { token: null });
 	assert.equal(response.status, 200);
-	assert.match(response.headers.get("Content-Type") ?? "", /application\/json/);
+	assert.equal(response.headers.get("Content-Type"), "application/json; charset=utf-8");
+	assert.equal(response.headers.get("Cache-Control"), "no-store");
+	assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+	assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
 	const health = (await response.json()) as {
 		status: string;
 		version: string;
 		database: string;
+		checks: { db: string };
 		timestamp: string;
 	};
 	assert.equal(health.status, "ok");
 	assert.equal(health.database, "ok");
+	assert.deepEqual(health.checks, { db: "ok" });
 	assert.equal(health.version, version);
 	assert(Number.isFinite(Date.parse(health.timestamp)));
 });

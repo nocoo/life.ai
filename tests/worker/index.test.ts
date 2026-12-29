@@ -14,8 +14,8 @@ function createTestDb() {
 				bind() {
 					return {
 						async first<T>(): Promise<T | null> {
-							if (sql.includes("SELECT 1 as alive")) {
-								return { alive: 1 } as unknown as T;
+							if (sql.includes("SELECT 1 AS ok")) {
+								return { ok: 1 } as unknown as T;
 							}
 							if (sql.includes("FROM _test_marker")) {
 								return { value: "test" } as unknown as T;
@@ -44,8 +44,8 @@ function createTestDb() {
 					};
 				},
 				async first<T>(): Promise<T | null> {
-					if (sql.includes("SELECT 1 as alive")) {
-						return { alive: 1 } as unknown as T;
+					if (sql.includes("SELECT 1 AS ok")) {
+						return { ok: 1 } as unknown as T;
 					}
 					if (sql.includes("FROM _test_marker")) {
 						return { value: "test" } as unknown as T;
@@ -253,9 +253,18 @@ describe("worker/index router & host isolation", () => {
 			const reqApp = new Request("https://life.hexly.ai/api/live");
 			const resApp = await handleRequest(reqApp, defaultEnv);
 			expect(resApp.status).toBe(200);
-			const dataApp = (await resApp.json()) as { status: string; version: string };
+			expect(resApp.headers.get("content-type")).toBe("application/json; charset=utf-8");
+			expect(resApp.headers.get("cache-control")).toBe("no-store");
+			expect(resApp.headers.get("x-content-type-options")).toBe("nosniff");
+			expect(resApp.headers.get("x-robots-tag")).toBe("noindex");
+			const dataApp = (await resApp.json()) as {
+				status: string;
+				version: string;
+				checks: { db: string };
+			};
 			expect(dataApp.status).toBe("ok");
 			expect(dataApp.version).toBe(APP_VERSION);
+			expect(dataApp.checks).toEqual({ db: "ok" });
 
 			const reqIngest = new Request("https://life.worker.hexly.ai/api/live");
 			const resIngest = await handleRequest(reqIngest, defaultEnv);

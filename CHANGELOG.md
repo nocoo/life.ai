@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.14 — 2026-12-29
+
+- Harden `/api/live` with a shared 2,000 ms D1 probe deadline (`SELECT 1 AS ok`), explicit missing-binding `503` (`status: "down"`), `checks.db`, `console.error` on failure, and `system1-live` response headers (`charset=utf-8`, `no-store`, `nosniff`, `noindex`).
+
 ## v2.0.13 — 2026-12-20
 
 - Upgrade `@nocoo/basalt` from `^3.6.3` to `^3.7.0`, adopt `SidebarDrawer`, `SidebarProvider` `storageKey`, `SidebarSearch` `registerShortcut`, and structured `SidebarItem`.

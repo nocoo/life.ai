@@ -14,7 +14,7 @@ Docs: [README](README.md) · [Docs](docs/README.md) · [Architecture](docs/08-ch
 
 ## Invariants
 
-- Single owner/dataset: Access gates entry (never partitions by subject/email); verify JWT sig/iss/aud/exp; `life.worker.hexly.ai` serves ingest + `/api/live`.
+- Single owner/dataset: Access gates entry (never partitions by subject/email); verify JWT sig/iss/aud/exp; `life.worker.hexly.ai` serves ingest + `/api/live`. For `/api/live` and monitoring setup, use `system1-live`.
 - Connect tokens are write-only, revocable, hashed at rest, shown once; each replaces only its own UTC hour (incl. future). Keep app/ingest hosts separate.
 - Store/compare UTC instants at original precision; Pixiu date-only rows are UTC+8 accounting days (see Domain Contracts).
 - Parse complete imports first; included days replace their source scope, absent dates survive, identical replays keep timestamps. `/api/imports` returns 410.

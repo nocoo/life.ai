@@ -563,35 +563,70 @@ export async function handlePostIngest(request: Request, env: WorkerEnv): Promis
 	return jsonResponse({ data: receipt });
 }
 
+export const LIVE_TIMEOUT_MS = 2_000;
+
+async function withDeadline<T>(promise: Promise<T>, deadline: number): Promise<T> {
+	const remaining = deadline - Date.now();
+	if (remaining <= 0) throw new Error("live_timeout");
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	try {
+		return await Promise.race([
+			promise,
+			new Promise<never>((_, reject) => {
+				timer = setTimeout(() => reject(new Error("live_timeout")), remaining);
+			}),
+		]);
+	} finally {
+		if (timer !== undefined) clearTimeout(timer);
+	}
+}
+
 /**
  * GET /api/live
  * Public health check:
- * JSON { status: "ok", version, timestamp, database: "ok" }
- * Database failure returns 503.
+ * JSON { status: "ok" | "down", version, timestamp, database, checks }
+ * Missing binding, database failure, or timeout (>2s) returns 503.
  */
-export async function handleGetLive(env: WorkerEnv, version: string): Promise<Response> {
-	let dbStatus = "ok";
-	let httpStatus = 200;
+export async function handleGetLive(
+	env: WorkerEnv,
+	version: string,
+	timeoutMs = LIVE_TIMEOUT_MS,
+): Promise<Response> {
+	const deadline = Date.now() + timeoutMs;
+	let dbHealthy = false;
 
-	try {
-		const testQuery = await withD1Retry(() =>
-			env.DB.prepare("SELECT 1 as alive").first<{ alive: number }>(),
-		);
-		if (testQuery?.alive !== 1) {
-			dbStatus = "error";
-			httpStatus = 503;
+	if (!env.DB) {
+		console.error("live_check_missing_binding", "DB");
+	} else {
+		try {
+			const row = await withDeadline(
+				withD1Retry(() => env.DB.prepare("SELECT 1 AS ok").first<{ ok: number }>()),
+				deadline,
+			);
+			if (row?.ok !== 1) throw new Error("unexpected_result");
+			dbHealthy = true;
+		} catch (err) {
+			console.error("live_check_db_failed", err instanceof Error ? err.message : String(err));
 		}
-	} catch {
-		dbStatus = "error";
-		httpStatus = 503;
 	}
 
-	const body = {
-		status: httpStatus === 200 ? "ok" : "error",
-		version,
-		timestamp: new Date().toISOString(),
-		database: dbStatus,
-	};
-
-	return jsonResponse(body, httpStatus);
+	const dbStatus = dbHealthy ? "ok" : "error";
+	return Response.json(
+		{
+			status: dbHealthy ? "ok" : "down",
+			version,
+			timestamp: new Date().toISOString(),
+			database: dbStatus,
+			checks: { db: dbStatus },
+		},
+		{
+			status: dbHealthy ? 200 : 503,
+			headers: {
+				"content-type": "application/json; charset=utf-8",
+				"cache-control": "no-store",
+				"x-content-type-options": "nosniff",
+				"x-robots-tag": "noindex",
+			},
+		},
+	);
 }
