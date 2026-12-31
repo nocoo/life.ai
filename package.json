@@ -91,7 +91,7 @@
 		"sharp": "0.35.5",
 		"source-map-js": "1.2.2",
 		"@ai-sdk/provider": "4.0.40",
-		"ws": "^8.23.0"
+		"ws": "^8.23.4"
 	},
 	"trustedDependencies": [
 		"esbuild",
