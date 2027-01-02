@@ -4,8 +4,7 @@
 	container: data-overview / inline-size;
 }
 
-.data-overview-meta,
-.data-overview-card-heading {
+.data-overview-meta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;

@@ -121,7 +121,7 @@ export function AiSettingsSkeleton() {
 
 export function DaySourcesSkeleton() {
 	return (
-		<LoadingRegion label="正在读取数据源" className="grid min-w-0 gap-6 xl:grid-cols-2">
+		<LoadingRegion label="正在读取数据源" className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
 			<SkeletonCard title="Gecko">
 				<TextLines />
 				<FormSkeleton fields={["Gecko API Key"]} />
@@ -152,7 +152,7 @@ export function ConnectListSkeleton() {
 							<Skeleton className="h-8 max-w-16" />
 						</div>
 						<Skeleton width="65%" className="h-4 max-w-64" />
-						<div className="grid grid-cols-2 gap-4">
+						<div className="grid min-w-0 grid-cols-2 gap-4">
 							<TextLines />
 							<TextLines />
 						</div>
@@ -172,7 +172,7 @@ function TableSkeleton({ columns, minWidth }: { columns: number; minWidth: strin
 				{["heading", "first", "second", "third", "fourth", "fifth"].map((row) => (
 					<div
 						key={row}
-						className="grid gap-5 px-3 py-4"
+						className="grid min-w-0 grid-cols-1 gap-5 px-3 py-4"
 						style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
 					>
 						{TABLE_COLUMNS.slice(0, columns).map((column) => (
@@ -245,7 +245,7 @@ export function WeatherSkeleton() {
 					<Skeleton width="65%" className="h-4" />
 				</div>
 			</div>
-			<div className="grid grid-cols-2 gap-4">
+			<div className="grid min-w-0 grid-cols-2 gap-4">
 				<TextLines />
 				<TextLines />
 			</div>
@@ -257,7 +257,7 @@ export function WeatherSkeleton() {
 export function SolarSkeleton() {
 	return (
 		<LoadingRegion label="正在读取日出日落" className="space-y-3">
-			<div className="grid grid-cols-2 gap-6">
+			<div className="grid min-w-0 grid-cols-2 gap-6">
 				<Skeleton className="h-5" />
 				<Skeleton className="h-5" />
 			</div>
@@ -333,7 +333,7 @@ export function TimelineSkeleton() {
 			</div>
 			<div className="day-meta">
 				<SkeletonCard title="当天概况">
-					<div className="grid grid-cols-2 gap-4">
+					<div className="grid min-w-0 grid-cols-2 gap-4">
 						<TextLines />
 						<TextLines />
 					</div>
@@ -378,7 +378,7 @@ export function ImportPageSkeleton({
 	return (
 		<LoadingRegion
 			label="正在加载导入页面"
-			className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]"
+			className="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]"
 		>
 			<SkeletonCard
 				title={

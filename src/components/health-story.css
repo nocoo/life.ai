@@ -1,5 +1,7 @@
 .health-story {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
 	gap: 28px;
 }
 
@@ -32,6 +34,8 @@
 
 .health-sleep-summary {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
 	gap: 4px;
 	margin-bottom: 18px;
 }
@@ -164,6 +168,7 @@
 	padding: 0;
 	list-style: none;
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 6px;
 	font-size: 13px;
 	color: hsl(var(--basalt-muted-foreground));
@@ -176,6 +181,8 @@
 
 .health-story-moments {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
 	gap: 18px;
 }
 
@@ -188,6 +195,8 @@
 
 .health-story-workout {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
 	gap: 10px;
 }
 

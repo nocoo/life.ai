@@ -20,11 +20,9 @@ import { AppSidebar, SIDEBAR_COLLAPSED_KEY } from "./app-sidebar";
 import { APP_NAME, BRAND_MARK_SRC } from "./brand";
 import { routeMeta } from "./navigation";
 import { PageFallback } from "./page-fallback";
-import { useIsMobile } from "./use-is-mobile";
 
 export function AppFrame() {
 	const [mobileOpen, setMobileOpen] = useState(false);
-	const isMobile = useIsMobile();
 	const location = useLocation();
 	const pathname = location.pathname;
 	const menuButton = useRef<HTMLButtonElement>(null);
@@ -59,12 +57,6 @@ export function AppFrame() {
 		setMobileOpen(false);
 	}, [pathname]);
 
-	useEffect(() => {
-		if (isMobile === false) {
-			setMobileOpen(false);
-		}
-	}, [isMobile]);
-
 	if (status === "loading" && !session) {
 		return (
 			<LoadingScreen
@@ -76,7 +68,7 @@ export function AppFrame() {
 
 	if (status === "error" && !session) {
 		return (
-			<div className="flex h-screen items-center justify-center bg-basalt-background p-6">
+			<div className="flex min-h-dvh items-center justify-center bg-basalt-background p-6">
 				<LayerCard className="max-w-md">
 					<Banner
 						tone="danger"
@@ -105,47 +97,43 @@ export function AppFrame() {
 	return (
 		<AppShell>
 			<AppSkipLink>跳到主要内容</AppSkipLink>
-			{isMobile !== true && (
-				<div className="hidden md:block">
-					<SidebarProvider storageKey={SIDEBAR_COLLAPSED_KEY}>
-						<AppSidebar ariaLabel="主导航" {...sidebarUserProps} />
-					</SidebarProvider>
-				</div>
-			)}
-			{isMobile !== false && (
-				<SidebarDrawer
-					id={drawerId}
-					open={mobileOpen}
-					onOpenChange={setMobileOpen}
-					returnFocusRef={menuButton}
-					title="导航菜单"
-					description="浏览 Life.ai 的主要页面"
-				>
-					<AppSidebar
-						ariaLabel="主导航抽屉"
-						variant="mobile"
-						enableShortcut={isMobile === true}
-						onNavigate={() => setMobileOpen(false)}
-						onDismiss={() => setMobileOpen(false)}
-						{...sidebarUserProps}
-					/>
-				</SidebarDrawer>
-			)}
+			<div className="hidden md:flex">
+				<SidebarProvider storageKey={SIDEBAR_COLLAPSED_KEY}>
+					<AppSidebar ariaLabel="主导航" {...sidebarUserProps} />
+				</SidebarProvider>
+			</div>
+			<SidebarDrawer
+				id={drawerId}
+				open={mobileOpen}
+				onOpenChange={setMobileOpen}
+				returnFocusRef={menuButton}
+				title="导航菜单"
+				description="浏览 Life.ai 的主要页面"
+			>
+				<AppSidebar
+					ariaLabel="主导航抽屉"
+					variant="mobile"
+					enableShortcut={false}
+					onNavigate={() => setMobileOpen(false)}
+					onDismiss={() => setMobileOpen(false)}
+					{...sidebarUserProps}
+				/>
+			</SidebarDrawer>
 			<AppMain>
 				<AppHeader
 					leading={
-						isMobile === true ? (
-							<AppHeaderMenuButton
-								ref={menuButton}
-								label="打开导航菜单"
-								aria-controls={drawerId}
-								aria-expanded={mobileOpen}
-								onClick={() => setMobileOpen(true)}
-							/>
-						) : undefined
+						<AppHeaderMenuButton
+							ref={menuButton}
+							className="md:hidden"
+							label="打开导航菜单"
+							aria-controls={drawerId}
+							aria-expanded={mobileOpen}
+							onClick={() => setMobileOpen(true)}
+						/>
 					}
 					breadcrumbs={breadcrumbs}
 					breadcrumbsLabel="面包屑导航"
+					titleAs="span"
 					actions={
 						<>
 							<AccentControl />
@@ -166,13 +154,11 @@ export function AppFrame() {
 						</>
 					}
 				/>
-				<div className="flex min-h-0 flex-1 flex-col px-basalt-space-lg pb-basalt-space-lg md:px-basalt-layout-sm md:pb-basalt-layout-sm">
-					<ContentIsland role="region" aria-label="页面内容" tabIndex={0}>
-						<Suspense fallback={<PageFallback />}>
-							<Outlet />
-						</Suspense>
-					</ContentIsland>
-				</div>
+				<ContentIsland role="region" aria-label="页面内容" tabIndex={0}>
+					<Suspense fallback={<PageFallback />}>
+						<Outlet />
+					</Suspense>
+				</ContentIsland>
 			</AppMain>
 		</AppShell>
 	);

@@ -95,7 +95,7 @@ export function AppleHealthPage() {
 				}
 			/>
 
-			<div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]">
+			<div className="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]">
 				<div className="min-w-0 space-y-6">
 					<LayerCard>
 						<LayerCard.Header>
@@ -145,8 +145,8 @@ export function AppleHealthPage() {
 								}}
 							/>
 
-							<div className="apple-health-folder-action flex items-center justify-between gap-3 rounded-basalt-md border border-dashed border-basalt-border p-3">
-								<div className="space-y-1">
+							<div className="apple-health-folder-action flex flex-wrap items-center justify-between gap-3 rounded-basalt-md border border-dashed border-basalt-border p-3">
+								<div className="min-w-0 flex-1 space-y-1">
 									<Text as="p" size="sm" bold>
 										选择已解压的文件夹
 									</Text>

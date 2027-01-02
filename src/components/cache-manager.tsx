@@ -72,7 +72,7 @@ export function CacheManager({ day }: { day: string }) {
 						onValueChange={(value) => setScope(value as CacheQuery["scope"])}
 						disabled={clearing !== null}
 					>
-						<SelectTrigger aria-label="缓存日期范围" className="w-56">
+						<SelectTrigger aria-label="缓存日期范围" className="w-full max-w-56 min-w-0">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
@@ -122,7 +122,6 @@ export function CacheManager({ day }: { day: string }) {
 									<Button
 										variant="ghost"
 										size="sm"
-										className="shrink-0"
 										aria-label={`清除${CACHE_NAMES[entry.kind]}缓存`}
 										disabled={busy || entry.count === 0}
 										loading={clearing === entry.kind}

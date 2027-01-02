@@ -48,7 +48,7 @@ export type AppSidebarProps = AppSidebarBodyProps & {
 
 function AppSidebarBody({
 	variant,
-	enableShortcut = true,
+	enableShortcut = variant !== "mobile",
 	onNavigate,
 	onDismiss,
 	userName,

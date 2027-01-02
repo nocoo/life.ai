@@ -114,7 +114,7 @@ export function ConnectPage() {
 						</Field>
 						<Field label="curl 示例" hint={INGEST_URL}>
 							<ClipboardText text={createdSecret.curl} />
-							<CodeBlock className="mt-2 overflow-x-auto">{createdSecret.curl}</CodeBlock>
+							<CodeBlock className="mt-2">{createdSecret.curl}</CodeBlock>
 						</Field>
 						<Button variant="outline" onClick={() => connectStore.getState().dismissSecret()}>
 							我已保存
