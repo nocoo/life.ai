@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.15 — 2027-01-02
+
+- Upgrade `@nocoo/basalt` from `^3.10.0` to `^3.10.5` and align the mobile Safari shell: `viewport-fit=cover`, light/dark L0 `theme-color` (`#f2f2f2` / `#131313`), root `html` L0 background with `min-height: 100%`, CSS-first `hidden md:flex` desktop rail, persistently mounted `SidebarDrawer` with `md:hidden` menu trigger, `titleAs="span"` on `AppHeader`, desktop-scoped `SidebarSearch` shortcut, direct-child `<ContentIsland>` inside `<AppMain>`, and `dvh` viewport heights (#692).
+- Add explicit `grid-cols-1` / `minmax(0, 1fr)` and `min-w-0` across responsive, skeleton, and custom CSS grids, wrap narrow-viewport action rows, bound `SelectTrigger` widths with `max-w-full`, and strip redundant `Button`, `LayerCard.Header`, and `CodeBlock` class overrides (#692).
+- Bump `ws` to `8.23.4` (#689) and `@ai-sdk/openai` to `4.0.145` (#685).
+
 ## v2.0.14 — 2026-12-29
 
 - Harden `/api/live` with a shared 2,000 ms D1 probe deadline (`SELECT 1 AS ok`), explicit missing-binding `503` (`status: "down"`), `checks.db`, `console.error` on failure, and `system1-live` response headers (`charset=utf-8`, `no-store`, `nosniff`, `noindex`).
