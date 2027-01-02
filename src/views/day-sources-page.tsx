@@ -47,7 +47,7 @@ export function DaySourcesPage() {
 			{state.settings.length === 0 && (state.status === "idle" || state.status === "loading") ? (
 				<DaySourcesSkeleton />
 			) : state.settings.length > 0 ? (
-				<div className="grid min-w-0 gap-6 xl:grid-cols-2">
+				<div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
 					{DAY_SOURCE_PROVIDERS.map((provider) => {
 						const setting = state.settings.find((value) => value.provider === provider);
 						const enabled = setting?.enabled === true;

@@ -51,7 +51,7 @@ export function PixiuPage() {
 					</Button>
 				}
 			/>
-			<div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]">
+			<div className="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,0.8fr)]">
 				<div className="min-w-0 space-y-6">
 					<LayerCard>
 						<LayerCard.Header>

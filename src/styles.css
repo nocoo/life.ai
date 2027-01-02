@@ -4,6 +4,7 @@
 @layer base {
 	html {
 		color-scheme: light;
+		background-color: hsl(var(--basalt-background));
 	}
 
 	html.dark {
@@ -13,7 +14,7 @@
 	html,
 	body,
 	#root {
-		height: 100%;
+		min-height: 100%;
 	}
 	body {
 		@apply bg-basalt-background text-basalt-foreground antialiased;
@@ -59,6 +60,7 @@
 
 .day-meta {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 20px;
 	min-width: 0;
 }
@@ -124,7 +126,7 @@
 
 .story-ribbon-bars {
 	display: grid;
-	grid-template-columns: repeat(6, 1fr);
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	align-items: end;
 	height: 28px;
 	gap: 5px;
@@ -386,6 +388,7 @@
 
 .story-card-info-panel ul {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 8px;
 	margin-top: 10px;
 	padding-left: 16px;
@@ -627,6 +630,7 @@
 
 .story-app-list {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.7rem;
 	padding: 0;
 	margin-top: 0.7rem;
@@ -860,7 +864,7 @@
 
 .story-map-canvas {
 	height: 420px;
-	max-height: 60vh;
+	max-height: 60dvh;
 	z-index: 0;
 }
 
@@ -929,6 +933,7 @@
 
 .story-summary-highlights {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 8px;
 	margin-top: 12px;
 	padding-left: 18px;
@@ -1252,7 +1257,7 @@
 
 .data-coverage-months {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 	gap: 16px;
 }
 
@@ -1293,7 +1298,7 @@
 
 .data-preview-days {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
 	gap: 8px;
 	font-size: 13px;
 }
@@ -1334,7 +1339,7 @@
 }
 .story-route-stops {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 	gap: 7px 14px;
 	margin-top: 14px;
 	font-size: 12px;

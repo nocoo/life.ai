@@ -81,7 +81,6 @@ export function GeneralSettingsPage() {
 						<Button
 							size="sm"
 							variant="outline"
-							className="shrink-0 whitespace-nowrap"
 							disabled={busy || !canAdd || Boolean(placeDraft)}
 							onClick={() => {
 								const seed = timelineStore.getState().story?.places.representativePlace?.anchor;

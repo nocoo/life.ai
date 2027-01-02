@@ -218,8 +218,8 @@ function ProviderComparison({
 	const formatValue = (value: number) => formatOverviewMetric(value, metric);
 	return (
 		<LayerCard>
-			<LayerCard.Header className="data-overview-card-heading">
-				<div className="space-y-1">
+			<LayerCard.Header>
+				<div className="min-w-0 space-y-1">
 					<Text as="h2" variant="heading" size="md">
 						来源对照
 					</Text>
@@ -232,7 +232,7 @@ function ProviderComparison({
 					onValueChange={(value) => dataOverviewStore.getState().setMetric(value as OverviewMetric)}
 					disabled={!hasData}
 				>
-					<SelectTrigger aria-label="来源对照指标" className="w-36">
+					<SelectTrigger aria-label="来源对照指标" className="w-36 max-w-full">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -356,8 +356,8 @@ function ProviderComparison({
 function ProviderDetails({ provider }: { provider: ProviderOverview }) {
 	return (
 		<LayerCard className="data-provider-card">
-			<LayerCard.Header className="data-overview-card-heading">
-				<div className="space-y-1">
+			<LayerCard.Header>
+				<div className="min-w-0 space-y-1">
 					<Text as="h2" variant="heading" size="md">
 						{provider.name}
 					</Text>

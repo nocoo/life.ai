@@ -275,7 +275,7 @@ export function PlaceRegionEditor({
 					? "拖动半径或改数字即可看到范围变化。再点地图可改中心。"
 					: "地图尚未选定中心。请点击地图，或在下方填写经纬度。"}
 			</Text>
-			<div className="grid gap-3 sm:grid-cols-2">
+			<div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
 				<Field label="纬度" htmlFor="named-place-latitude">
 					<Input
 						id="named-place-latitude"
